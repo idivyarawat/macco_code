@@ -1,0 +1,78 @@
+{
+  "payload": {
+    "kind": "pipeline",
+    "benchmark_id": "benchmarks:binary-search-tree-recursive-op",
+    "source_hash": "fa1353dd310a7c5c9c4b73e19319b892281e7a6ea12ffe9bb9882c57006eff6c",
+    "pipeline": "module(hotcoldsplit),function(reg2mem),module(called-value-propagation,globaldce),function(adce,sccp,structurizecfg<skip-uniform-regions>),module(expand-variadics),function(expand-reductions),cgscc(function-attrs),module(declare-runtime-libcalls,name-anon-globals),function(loop(loop-reduce),reassociate),module(inliner-wrapper-no-mandatory-first,globalopt),function(instnamer,early-cse,stack-protector,wasm-eh-prepare,safe-stack)",
+    "opt_level": "0",
+    "candidate_opt_level": "0",
+    "codegen_opt_level": "0",
+    "clang_flags": [
+      "-D_CRT_SECURE_NO_WARNINGS"
+    ],
+    "base_cflags": [
+      "-D_CRT_SECURE_NO_WARNINGS"
+    ],
+    "target_cpu": "",
+    "target_triple": "",
+    "verify": true,
+    "llvm_version": "21.1.8",
+    "clang_version": "21.1.8",
+    "opt_version": "21.1.8",
+    "llc_version": "21.1.8",
+    "llvm_mca_version": "21.1.8",
+    "runs": 20,
+    "warmup_runs": 3,
+    "runtime_ci_alpha": 0.05,
+    "runtime_ci_samples": 500,
+    "runtime_affinity": null,
+    "runtime_timeout_s": 5,
+    "benchmark_args": [],
+    "benchmark_stdin_hash": null,
+    "default_stdin_hash": "da69f26e0e5a3c66aece25e778550335d0f70c86fb37b932afe41c50cf99d432",
+    "benchmark_expected_hash": null,
+    "benchmark_timeout_s": null,
+    "benchmark_workdir": null,
+    "benchmark_env": {},
+    "correctness_enabled": true,
+    "correctness_sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "cache_key": "25cc6614062ddd53f59fceb32feabc2843d1819227ef2290354209602c6b2b1e"
+  },
+  "metrics": {
+    "runtime_ms": 7.0607999950880185,
+    "runtime_std_ms": 0.3763350630188825,
+    "runtime_ci_low": 6.929999988642521,
+    "runtime_ci_high": 7.2220000001834705,
+    "runtime_samples": [
+      7.711600002949126,
+      7.015600000158884,
+      7.160000008298084,
+      7.172500001615845,
+      6.7156000004615635,
+      8.094000004348345,
+      6.468399995355867,
+      7.078599999658763,
+      6.626999995205551,
+      7.283999992068857,
+      6.773599990992807,
+      6.788900005631149,
+      7.607899999129586,
+      6.929999988642521,
+      7.369099999777973,
+      7.309299995540641,
+      6.9128000031923875,
+      7.117900007870048,
+      7.0429999905172735,
+      7.018100004643202
+    ],
+    "code_size_bytes": 169984,
+    "reg_pressure": 0.0,
+    "reg_source": "missing",
+    "vec_score": 0.0,
+    "vec_source": "pass-remarks",
+    "compile_ms": 175.99499999778345
+  }
+}

@@ -1,0 +1,26 @@
+LLVM ERROR: Associative COMDAT symbol '_snprintf' does not exist.
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: E:\\llvm\\bin\\llc.exe -filetype=obj C:\\Users\\ROG\\AppData\\Local\\Temp\\macco_6dvcg80x\\opt.ll -O0 -o C:\\Users\\ROG\\AppData\\Local\\Temp\\macco_6dvcg80x\\opt.o
+1.	Running pass 'Function Pass Manager' on module 'C:\Users\ROG\AppData\Local\Temp\macco_6dvcg80x\opt.ll'.
+2.	Running pass 'X86 Assembly Printer' on function '@foo'
+Exception Code: 0xC000001D
+ #0 0x00007ff6d16968b6 (E:\llvm\bin\llc.exe+0x1ff68b6)
+ #1 0x00007ff6d0d6df06 (E:\llvm\bin\llc.exe+0x16cdf06)
+ #2 0x00007ff6d0d658d0 (E:\llvm\bin\llc.exe+0x16c58d0)
+ #3 0x00007ff6d0fdc42b (E:\llvm\bin\llc.exe+0x193c42b)
+ #4 0x00007ff6cf894b12 (E:\llvm\bin\llc.exe+0x1f4b12)
+ #5 0x00007ff6cf8944ee (E:\llvm\bin\llc.exe+0x1f44ee)
+ #6 0x00007ff6cf9512f4 (E:\llvm\bin\llc.exe+0x2b12f4)
+ #7 0x00007ff6cfa0859d (E:\llvm\bin\llc.exe+0x36859d)
+ #8 0x00007ff6d0c9631f (E:\llvm\bin\llc.exe+0x15f631f)
+ #9 0x00007ff6cfa06466 (E:\llvm\bin\llc.exe+0x366466)
+#10 0x00007ff6d08fe69e (E:\llvm\bin\llc.exe+0x125e69e)
+#11 0x00007ff6d075d630 (E:\llvm\bin\llc.exe+0x10bd630)
+#12 0x00007ff6cf754a0a (E:\llvm\bin\llc.exe+0xb4a0a)
+#13 0x00007ff6cf7544de (E:\llvm\bin\llc.exe+0xb44de)
+#14 0x00007ff6cfd11a79 (E:\llvm\bin\llc.exe+0x671a79)
+#15 0x00007ff6cfd0f5f6 (E:\llvm\bin\llc.exe+0x66f5f6)
+#16 0x00007ff6d0d564c0 (E:\llvm\bin\llc.exe+0x16b64c0)
+#17 0x00007ffc8111e8d7 (C:\WINDOWS\System32\KERNEL32.DLL+0x2e8d7)
+#18 0x00007ffc81eec53c (C:\WINDOWS\SYSTEM32\ntdll.dll+0x8c53c)

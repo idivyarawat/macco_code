@@ -1,0 +1,78 @@
+{
+  "payload": {
+    "kind": "baseline",
+    "benchmark_id": "benchmarks:binary-search-tree-recursive-op",
+    "source_hash": "fa1353dd310a7c5c9c4b73e19319b892281e7a6ea12ffe9bb9882c57006eff6c",
+    "pipeline": "-Oz",
+    "opt_level": "z",
+    "candidate_opt_level": "0",
+    "codegen_opt_level": "0",
+    "clang_flags": [
+      "-D_CRT_SECURE_NO_WARNINGS"
+    ],
+    "base_cflags": [
+      "-D_CRT_SECURE_NO_WARNINGS"
+    ],
+    "target_cpu": "",
+    "target_triple": "",
+    "verify": true,
+    "llvm_version": "21.1.8",
+    "clang_version": "21.1.8",
+    "opt_version": "21.1.8",
+    "llc_version": "21.1.8",
+    "llvm_mca_version": "21.1.8",
+    "runs": 20,
+    "warmup_runs": 3,
+    "runtime_ci_alpha": 0.05,
+    "runtime_ci_samples": 500,
+    "runtime_affinity": null,
+    "runtime_timeout_s": 5,
+    "benchmark_args": [],
+    "benchmark_stdin_hash": null,
+    "default_stdin_hash": "da69f26e0e5a3c66aece25e778550335d0f70c86fb37b932afe41c50cf99d432",
+    "benchmark_expected_hash": null,
+    "benchmark_timeout_s": null,
+    "benchmark_workdir": null,
+    "benchmark_env": {},
+    "correctness_enabled": true,
+    "correctness_sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "cache_key": "f10d5bf5445160820c0e2a9a6c107b76b8b820d181d693be35b1375cbef1150b"
+  },
+  "metrics": {
+    "runtime_ms": 7.324499994865619,
+    "runtime_std_ms": 0.5865069931549562,
+    "runtime_ci_low": 7.104099990101531,
+    "runtime_ci_high": 7.758749998174608,
+    "runtime_samples": [
+      8.006799995200709,
+      8.057999992161058,
+      8.803799995803274,
+      8.515900000929832,
+      7.937799993669614,
+      7.496399994124658,
+      7.23100001050625,
+      7.154200007789768,
+      6.992599999648519,
+      7.073500004480593,
+      8.403700005146675,
+      7.510700001148507,
+      7.104099990101531,
+      6.817000001319684,
+      7.334099995205179,
+      6.906199996592477,
+      7.314899994526058,
+      6.735500006470829,
+      7.656500005396083,
+      6.95840000116732
+    ],
+    "code_size_bytes": 171008,
+    "reg_pressure": 0.0,
+    "reg_source": "missing",
+    "vec_score": 0.0,
+    "vec_source": "pass-remarks",
+    "compile_ms": 182.5591000088025
+  }
+}

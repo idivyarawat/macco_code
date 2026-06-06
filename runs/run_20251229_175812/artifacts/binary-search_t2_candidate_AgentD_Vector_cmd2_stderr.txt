@@ -1,0 +1,8 @@
+main
+printf
+scanf
+Search
+__local_stdio_printf_options
+_vfprintf_l
+_vfscanf_l
+__local_stdio_scanf_options

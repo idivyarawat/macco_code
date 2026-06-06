@@ -1,0 +1,2 @@
+opt.o : error LNK2019: unresolved external symbol __llvm_profile_runtime referenced in function __llvm_profile_runtime_user
+C:\Users\ROG\AppData\Local\Temp\macco_q4d60xea\a.exe : fatal error LNK1120: 1 unresolved externals

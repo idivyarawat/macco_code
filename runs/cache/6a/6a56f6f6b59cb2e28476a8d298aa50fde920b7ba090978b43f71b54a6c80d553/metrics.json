@@ -1,0 +1,78 @@
+{
+  "payload": {
+    "kind": "pipeline",
+    "benchmark_id": "benchmarks:queue-using-circular-linked-list",
+    "source_hash": "8587bd65c005d3c08b446f21681d30439027c22e3460eac1b21fc2a11d6f57b0",
+    "pipeline": "module(hotcoldsplit),function(reg2mem),module(called-value-propagation,globaldce),function(adce,sccp),module(lowertypetests,simplify-type-tests),function(kcfi,lower-matrix-intrinsics,lower-switch,loop-sink),cgscc(function-attrs),function(fix-irreducible,dfa-jump-threading,scalarize-masked-mem-intrin)",
+    "opt_level": "0",
+    "candidate_opt_level": "0",
+    "codegen_opt_level": "0",
+    "clang_flags": [
+      "-D_CRT_SECURE_NO_WARNINGS"
+    ],
+    "base_cflags": [
+      "-D_CRT_SECURE_NO_WARNINGS"
+    ],
+    "target_cpu": "",
+    "target_triple": "",
+    "verify": true,
+    "llvm_version": "21.1.8",
+    "clang_version": "21.1.8",
+    "opt_version": "21.1.8",
+    "llc_version": "21.1.8",
+    "llvm_mca_version": "21.1.8",
+    "runs": 20,
+    "warmup_runs": 3,
+    "runtime_ci_alpha": 0.05,
+    "runtime_ci_samples": 500,
+    "runtime_affinity": null,
+    "runtime_timeout_s": 5,
+    "benchmark_args": [],
+    "benchmark_stdin_hash": null,
+    "default_stdin_hash": "da69f26e0e5a3c66aece25e778550335d0f70c86fb37b932afe41c50cf99d432",
+    "benchmark_expected_hash": null,
+    "benchmark_timeout_s": null,
+    "benchmark_workdir": null,
+    "benchmark_env": {},
+    "correctness_enabled": true,
+    "correctness_sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "cache_key": "6a56f6f6b59cb2e28476a8d298aa50fde920b7ba090978b43f71b54a6c80d553"
+  },
+  "metrics": {
+    "runtime_ms": 8.191299995814916,
+    "runtime_std_ms": 1.5214913142456814,
+    "runtime_ci_low": 7.911199994850904,
+    "runtime_ci_high": 9.032699999806937,
+    "runtime_samples": [
+      12.295499996980652,
+      11.97150000371039,
+      11.601700010942295,
+      10.2201999980025,
+      8.973899995908141,
+      7.588499996927567,
+      9.416099986992776,
+      7.341199991060421,
+      7.415499989292584,
+      7.448399992426857,
+      8.328999989316799,
+      8.228299993788823,
+      8.123499996145256,
+      7.257899997057393,
+      8.154299997841008,
+      7.862000013119541,
+      7.911199994850904,
+      9.091500003705733,
+      8.397199999308214,
+      7.965800003148615
+    ],
+    "code_size_bytes": 168960,
+    "reg_pressure": 0.0,
+    "reg_source": "missing",
+    "vec_score": 0.0,
+    "vec_source": "pass-remarks",
+    "compile_ms": 187.8422000008868
+  }
+}

@@ -1,0 +1,137 @@
+llvm:
+  clang: 'E:/llvm/bin/clang.exe'
+  opt: 'E:/llvm/bin/opt.exe'
+  llc: 'E:/llvm/bin/llc.exe'
+  llvm_mca: 'E:/llvm/bin/llvm-mca.exe'
+  llvm_config: ''
+  pass_manager: "new"
+  require_version_match: true
+  timeout_s: 30
+  runs: 3
+  warmup_runs: 1
+  baseline_opt_level: "O0"
+  baseline_levels: ["O0"]
+  candidate_opt_level: "O0"
+  codegen_opt_level: "O0"
+  pass_registry_dir: "runs/pass_registry"
+  pass_denylist: []
+  pass_denylist_windows:
+    - "dfsan"
+    - "msan*"
+    - "tsan*"
+    - "nsan*"
+    - "rtsan*"
+    - "tysan*"
+    - "dxil-*"
+    - "ir2vec-*"
+    - "ir-similarity"
+    - "da"
+    - "attributor*"
+    - "memprof*"
+    - "ctx-instr-*"
+    - "openmp-opt*"
+    - "hipstdpar-*"
+    - "fatlto-*"
+    - "machine-*"
+    - "regalloc-*"
+    - "live-*"
+    - "virtregmap"
+    - "post-ra*"
+    - "postra-*"
+    - "prolog-epilog"
+    - "two-address*"
+    - "patchable-*"
+    - "gisel-*"
+    - "edge-bundles"
+  cache_enabled: false
+  cache_dir: "runs/cache"
+  cache_save_artifacts: false
+  base_cflags: []
+  target_cpu: ""
+  target_triple: ""
+  verify: true
+  keep_artifacts: false
+benchmarks:
+  manifest: 'C:/Users/ROG/Downloads/CON-108-main/CON-108-main/benchmarks/smoke/manifest.jsonl'
+  min_count: 1
+  min_suites: 1
+  split:
+    mode: "none"
+runtime:
+  runs: 3
+  warmup_runs: 1
+  ci_alpha: 0.05
+  ci_samples: 200
+  affinity: []
+  timeout_s: 2
+  seed: 1
+correctness:
+  enabled: true
+  compare_stdout: true
+  require_golden: true
+  timeout_s: 2
+  sanitizers: []
+  strict_sanitizer: false
+  sanitizer_env: {}
+  sanitizer_fail_patterns:
+    - "error: addresssanitizer"
+search:
+  min_passes: 2
+  max_passes: 8
+  pass_allowlist:
+    - "aggressive-instcombine"
+    - "instsimplify"
+    - "mem2reg"
+    - "sccp"
+    - "adce"
+    - "dce"
+    - "reassociate"
+    - "early-cse"
+    - "gvn-hoist"
+    - "gvn-sink"
+  pass_denylist:
+    - "tsan"
+    - "rtsan"
+    - "sanmd"
+    - "dfsan"
+    - "nsan"
+    - "tysan"
+  candidate_pool: 1
+  dialogue_rounds: 1
+  fail_fast: true
+  temperature: 0.0
+  seed: 1
+  proposal_sources: ["policy"]
+  active_agents: ["AgentA_Runtime"]
+  retrieval_pool: 50
+  retrieval_mutate: false
+  mutation_rate: 0.1
+  archive_size: 100
+  archive_similarity_weight: 0.3
+  enable_critiques: false
+  critique_edits: false
+  max_edits: 0
+  track_edit_success: false
+  eval_original: false
+  iterative_refine: false
+  refine_rounds: 0
+  selection_method: "nsga2_tchebycheff"
+  normalize_method: "robust"
+  normalize_scope: "benchmark"
+  normalize_history: 50
+  hypervolume_samples: 200
+  policy_lr: 0.05
+  constraints: {}
+objectives:
+  runtime_weight: 1.0
+  size_weight: 0.0
+  reg_weight: 0.0
+  vec_weight: 0.0
+  compile_weight: 0.0
+  allow_proxy: true
+rl:
+  enabled: false
+logging:
+  out_dir: "runs"
+  save_artifacts: false
+  schema_version: v3

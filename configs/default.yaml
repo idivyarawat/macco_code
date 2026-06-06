@@ -1,0 +1,169 @@
+llvm:
+  clang: "E:\\llvm\\bin\\clang.exe"
+  opt: "E:\\llvm\\bin\\opt.exe"
+  llc: "E:\\llvm\\bin\\llc.exe"
+  llvm_mca: "E:\\llvm\\bin\\llvm-mca.exe"
+  llvm_config: "E:\\llvm\\bin\\llvm-config.exe"
+  require_version_match: true
+  pass_manager: "new"
+  use_new_pm: true  # force new pass manager; required for LLVM 21 -passes pipelines
+  timeout_s: 30
+  runs: 20
+  warmup_runs: 3
+  baseline_opt_level: "O2"
+  baseline_levels: ["O0", "O1", "O2", "O3", "Oz"]
+  candidate_opt_level: "O0"
+  codegen_opt_level: "O0"
+  pass_registry: "configs/passes_windows_safe.json"
+  pass_registry_dir: "runs/pass_registry"
+  pass_denylist: []
+  pass_denylist_windows:
+    - "dfsan"
+    - "msan*"
+    - "tsan*"
+    - "nsan*"
+    - "rtsan*"
+    - "tysan*"
+    - "dxil-*"
+    - "ir2vec-*"
+    - "ir-similarity"
+    - "da"
+    - "attributor*"
+    - "memprof*"
+    - "ctx-instr-*"
+    - "openmp-opt*"
+    - "hipstdpar-*"
+    - "fatlto-*"
+    - "machine-*"
+    - "regalloc-*"
+    - "live-*"
+    - "virtregmap"
+    - "post-ra*"
+    - "postra-*"
+    - "prolog-epilog"
+    - "two-address*"
+    - "patchable-*"
+    - "gisel-*"
+    - "edge-bundles"
+  cache_enabled: true
+  cache_dir: "runs/cache"
+  cache_save_artifacts: true
+  base_cflags: ["-D_CRT_SECURE_NO_WARNINGS"]
+  target_cpu: ""
+  target_triple: ""
+  verify: true
+  keep_artifacts: false
+
+benchmarks:
+  manifest: "benchmarks/manifest.jsonl"
+  default_stdin_path: "benchmarks/default_stdin.txt"
+  min_count: 50
+  min_suites: 1
+  suites:
+    - name: "polybenchc"
+      root: "benchmarks/polybenchc"
+      manifest: "manifest.jsonl"
+      min_count: 20
+      extensions: [".c"]
+    - name: "mibench"
+      root: "benchmarks/mibench"
+      manifest: "manifest.jsonl"
+      min_count: 20
+      extensions: [".c"]
+  split:
+    mode: "random"
+    train_ratio: 0.8
+    seed: 42
+
+runtime:
+  runs: 20
+  warmup_runs: 3
+  ci_alpha: 0.05
+  ci_samples: 500
+  affinity: []
+  timeout_s: 5
+  seed: 42
+
+correctness:
+  enabled: true
+  compare_stdout: true
+  require_golden: true
+  timeout_s: 5
+  sanitizers: ["address", "undefined"]
+  strict_sanitizer: false
+  sanitizer_env:
+    ASAN_OPTIONS: "detect_leaks=1"
+    UBSAN_OPTIONS: "halt_on_error=1"
+  sanitizer_fail_patterns:
+    - "error: addresssanitizer"
+    - "undefinedbehaviorsanitizer"
+    - "runtime error:"
+    - "leaksanitizer"
+    - "ubsan:"
+
+search:
+  min_passes: 3
+  max_passes: 24
+  candidate_pool: 4
+  dialogue_rounds: 3
+  fail_fast: true
+  temperature: 0.3
+  seed: 42
+  proposal_sources: ["llm", "evolution", "retrieval", "policy"]
+  active_agents: []
+  retrieval_pool: 200
+  retrieval_mutate: true
+  mutation_rate: 0.2
+  archive_size: 2000
+  archive_similarity_weight: 0.3
+  enable_critiques: true
+  critique_edits: true
+  max_edits: 6
+  track_edit_success: true
+  eval_original: false
+  iterative_refine: true
+  refine_rounds: 1
+  selection_method: "nsga2_tchebycheff"
+  normalize_method: "robust"
+  normalize_scope: "benchmark"
+  normalize_history: 200
+  hypervolume_samples: 1500
+  policy_lr: 0.05
+  constraints: {}
+
+baselines:
+  random_budgets: [8, 16, 24]
+  random_trials_per_budget: 30
+
+objectives:
+  runtime_weight: 0.40
+  size_weight: 0.25
+  reg_weight: 0.20
+  vec_weight: 0.15
+  compile_weight: 0.00
+  allow_proxy: false
+
+reward:
+  invalid_penalty: -1.0
+  missing_baseline_penalty: -0.5
+  clip_range: [-2.0, 2.0]
+  normalize_weights: true
+  noise_epsilon: 0.01
+  runtime_ci_overlap_penalty: 0.5
+  update_on_invalid: true
+  length_penalty: 0.0
+  length_penalty_after: 0
+
+rl:
+  enabled: true
+  linucb_alpha: 0.3
+  bandit_method: "linucb"
+  weight_candidates:
+    - [0.5, 0.2, 0.2, 0.1, 0.0]
+    - [0.4, 0.3, 0.2, 0.1, 0.0]
+    - [0.3, 0.3, 0.2, 0.2, 0.0]
+
+logging:
+  out_dir: runs
+  save_artifacts: true
+  schema_version: v3

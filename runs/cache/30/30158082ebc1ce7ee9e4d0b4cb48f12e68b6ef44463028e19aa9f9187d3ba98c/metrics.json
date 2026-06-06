@@ -1,0 +1,78 @@
+{
+  "payload": {
+    "kind": "pipeline",
+    "benchmark_id": "benchmarks:build-heap",
+    "source_hash": "e5aa6ae14684885f1d4d0209acbb59905f61356213ca54f60017538d04408e13",
+    "pipeline": "module(pre-isel-intrinsic-lowering,hotcoldsplit,always-inline),function(adce),module(called-value-propagation,globaldce),function(sccp),module(lowertypetests,simplify-type-tests),function(kcfi,lower-matrix-intrinsics,lower-switch,loop(loop-versioning-licm),reg2mem,scalarize-masked-mem-intrin,lower-guard-intrinsic),module(deadargelim),function(loop-sink,slsr),cgscc(function-attrs),function(fix-irreducible,dfa-jump-threading,gvn-hoist),module(inferattrs)",
+    "opt_level": "0",
+    "candidate_opt_level": "0",
+    "codegen_opt_level": "0",
+    "clang_flags": [
+      "-D_CRT_SECURE_NO_WARNINGS"
+    ],
+    "base_cflags": [
+      "-D_CRT_SECURE_NO_WARNINGS"
+    ],
+    "target_cpu": "",
+    "target_triple": "",
+    "verify": true,
+    "llvm_version": "21.1.8",
+    "clang_version": "21.1.8",
+    "opt_version": "21.1.8",
+    "llc_version": "21.1.8",
+    "llvm_mca_version": "21.1.8",
+    "runs": 20,
+    "warmup_runs": 3,
+    "runtime_ci_alpha": 0.05,
+    "runtime_ci_samples": 500,
+    "runtime_affinity": null,
+    "runtime_timeout_s": 5,
+    "benchmark_args": [],
+    "benchmark_stdin_hash": null,
+    "default_stdin_hash": "da69f26e0e5a3c66aece25e778550335d0f70c86fb37b932afe41c50cf99d432",
+    "benchmark_expected_hash": null,
+    "benchmark_timeout_s": null,
+    "benchmark_workdir": null,
+    "benchmark_env": {},
+    "correctness_enabled": true,
+    "correctness_sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "cache_key": "30158082ebc1ce7ee9e4d0b4cb48f12e68b6ef44463028e19aa9f9187d3ba98c"
+  },
+  "metrics": {
+    "runtime_ms": 6.9168000045465305,
+    "runtime_std_ms": 0.15867651067721197,
+    "runtime_ci_low": 6.88580000132788,
+    "runtime_ci_high": 7.014750000962522,
+    "runtime_samples": [
+      6.838700006483123,
+      7.062499993480742,
+      6.914400000823662,
+      7.025499988230877,
+      6.915300007676706,
+      7.468299998436123,
+      7.084600001689978,
+      6.928399991011247,
+      7.172500001615845,
+      6.855700004962273,
+      7.004000013694167,
+      6.887399998959154,
+      6.83980000030715,
+      6.884200003696606,
+      6.918300001416355,
+      7.133599996450357,
+      6.725400002324022,
+      6.894499994814396,
+      6.817699992097914,
+      6.932899996172637
+    ],
+    "code_size_bytes": 140800,
+    "reg_pressure": 0.0,
+    "reg_source": "missing",
+    "vec_score": 0.0,
+    "vec_source": "pass-remarks",
+    "compile_ms": 174.82770000060555
+  }
+}

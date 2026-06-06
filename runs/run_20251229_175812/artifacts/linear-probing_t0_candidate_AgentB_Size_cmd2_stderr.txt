@@ -1,0 +1,12 @@
+main
+printf
+scanf
+insert
+search
+del
+displayTable
+hash
+__local_stdio_printf_options
+_vfprintf_l
+_vfscanf_l
+__local_stdio_scanf_options

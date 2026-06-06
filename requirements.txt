@@ -1,0 +1,9 @@
+# Pinned base runtime dependencies for reproducible runs.
+pyyaml==6.0.1
+pydantic==2.6.4
+rich==13.7.1
+numpy==1.26.4
+pandas==2.2.2
+tqdm==4.66.4
+gymnasium==0.29.1
+optuna==3.6.1

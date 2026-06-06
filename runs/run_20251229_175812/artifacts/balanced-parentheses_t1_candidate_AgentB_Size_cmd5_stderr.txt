@@ -1,0 +1,8 @@
+benchmarks\balanced-parentheses.c:46:20: warning: format specifies type 'char *' but the argument has type 'int *' [-Wformat]
+   46 |                 if (scanf(" %c", &choice) != 1)
+      |                             ~~   ^~~~~~~
+      |                             %d
+benchmarks\balanced-parentheses.c:67:4: warning: add explicit braces to avoid dangling else [-Wdangling-else]
+   67 |                         else
+      |                         ^
+2 warnings generated.

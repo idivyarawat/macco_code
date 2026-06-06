@@ -1,0 +1,727 @@
+	.def	@feat.00;
+	.scl	3;
+	.type	0;
+	.endef
+	.globl	@feat.00
+@feat.00 = 0
+	.file	"separate-chaining.c"
+	.def	main;
+	.scl	2;
+	.type	32;
+	.endef
+	.text
+	.globl	main                            # -- Begin function main
+	.p2align	4
+main:                                   # @main
+.seh_proc main
+# %bb.0:
+	subq	$152, %rsp
+	.seh_stackalloc 152
+	.seh_endprologue
+	movl	$0, 68(%rsp)
+.LBB0_1:                                # =>This Inner Loop Header: Depth=1
+	cmpl	$6, 68(%rsp)
+	jg	.LBB0_4
+# %bb.2:                                #   in Loop: Header=BB0_1 Depth=1
+	movslq	68(%rsp), %rax
+	movq	$0, 96(%rsp,%rax,8)
+# %bb.3:                                #   in Loop: Header=BB0_1 Depth=1
+	movl	68(%rsp), %eax
+	addl	$1, %eax
+	movl	%eax, 68(%rsp)
+	jmp	.LBB0_1
+.LBB0_4:
+	jmp	.LBB0_5
+.LBB0_5:                                # =>This Inner Loop Header: Depth=1
+	leaq	"??_C@_0BD@KIIGAACD@1?4Insert?5a?5record?6?$AA@"(%rip), %rcx
+	callq	printf
+	leaq	"??_C@_0BD@PLGOIMED@2?4Search?5a?5record?6?$AA@"(%rip), %rcx
+	callq	printf
+	leaq	"??_C@_0BD@LDOFKMOB@3?4Delete?5a?5record?6?$AA@"(%rip), %rcx
+	callq	printf
+	leaq	"??_C@_0BB@DGMMCJGM@4?4Display?5table?6?$AA@"(%rip), %rcx
+	callq	printf
+	leaq	"??_C@_07LBHMJPBA@5?4Exit?6?$AA@"(%rip), %rcx
+	callq	printf
+	leaq	"??_C@_0BF@IOMCILLK@Enter?5your?5choice?5?3?5?$AA@"(%rip), %rcx
+	callq	printf
+	leaq	"??_C@_02DPKJAMEF@?$CFd?$AA@"(%rip), %rcx
+	leaq	60(%rsp), %rdx
+	callq	scanf
+	movl	60(%rsp), %eax
+	movl	%eax, 32(%rsp)                  # 4-byte Spill
+# %bb.6:                                #   in Loop: Header=BB0_5 Depth=1
+	movl	32(%rsp), %eax                  # 4-byte Reload
+	cmpl	$3, %eax
+	jl	.LBB0_10
+# %bb.7:                                #   in Loop: Header=BB0_5 Depth=1
+	movl	32(%rsp), %eax                  # 4-byte Reload
+	cmpl	$4, %eax
+	jl	.LBB0_18
+# %bb.8:                                #   in Loop: Header=BB0_5 Depth=1
+	movl	32(%rsp), %eax                  # 4-byte Reload
+	cmpl	$5, %eax
+	jl	.LBB0_19
+# %bb.9:                                #   in Loop: Header=BB0_5 Depth=1
+	movl	32(%rsp), %eax                  # 4-byte Reload
+	cmpl	$5, %eax
+	je	.LBB0_20
+	jmp	.LBB0_12
+.LBB0_10:                               #   in Loop: Header=BB0_5 Depth=1
+	movl	32(%rsp), %eax                  # 4-byte Reload
+	cmpl	$2, %eax
+	jge	.LBB0_14
+# %bb.11:                               #   in Loop: Header=BB0_5 Depth=1
+	movl	32(%rsp), %eax                  # 4-byte Reload
+	cmpl	$1, %eax
+	je	.LBB0_13
+.LBB0_12:                               #   in Loop: Header=BB0_5 Depth=1
+	jmp	.LBB0_21
+.LBB0_13:                               #   in Loop: Header=BB0_5 Depth=1
+	leaq	"??_C@_0BE@CAIOOIHL@Enter?5studentId?5?5?3?5?$AA@"(%rip), %rcx
+	callq	printf
+	leaq	72(%rsp), %rdx
+	leaq	"??_C@_02DPKJAMEF@?$CFd?$AA@"(%rip), %rcx
+	callq	scanf
+	leaq	"??_C@_0BG@FEJLLKEP@Enter?5student?5name?5?3?5?$AA@"(%rip), %rcx
+	callq	printf
+	leaq	72(%rsp), %rdx
+	addq	$4, %rdx
+	leaq	"??_C@_02DKCKIIND@?$CFs?$AA@"(%rip), %rcx
+	callq	scanf
+	leaq	96(%rsp), %rdx
+	movq	72(%rsp), %rax
+	movq	%rax, 36(%rsp)
+	movq	80(%rsp), %rax
+	movq	%rax, 44(%rsp)
+	movq	88(%rsp), %rax
+	movq	%rax, 52(%rsp)
+	leaq	36(%rsp), %rcx
+	callq	insert
+	jmp	.LBB0_21
+.LBB0_14:                               #   in Loop: Header=BB0_5 Depth=1
+	leaq	"??_C@_0BO@KNOIDMOG@Enter?5a?5key?5to?5be?5searched?5?3?5?$AA@"(%rip), %rcx
+	callq	printf
+	leaq	"??_C@_02DPKJAMEF@?$CFd?$AA@"(%rip), %rcx
+	leaq	64(%rsp), %rdx
+	callq	scanf
+	leaq	96(%rsp), %rdx
+	movl	64(%rsp), %ecx
+	callq	search
+	movl	%eax, 68(%rsp)
+	cmpl	$-1, 68(%rsp)
+	jne	.LBB0_16
+# %bb.15:                               #   in Loop: Header=BB0_5 Depth=1
+	leaq	"??_C@_0P@CJEENPKO@Key?5not?5found?6?$AA@"(%rip), %rcx
+	callq	printf
+	jmp	.LBB0_17
+.LBB0_16:                               #   in Loop: Header=BB0_5 Depth=1
+	movl	68(%rsp), %edx
+	leaq	"??_C@_0BH@NEOMOCBB@Key?5found?5in?5chain?5?$CFd?6?$AA@"(%rip), %rcx
+	callq	printf
+.LBB0_17:                               #   in Loop: Header=BB0_5 Depth=1
+	jmp	.LBB0_21
+.LBB0_18:                               #   in Loop: Header=BB0_5 Depth=1
+	leaq	"??_C@_0BL@NDCPOOFM@Enter?5a?5key?5to?5be?5deleted?6?$AA@"(%rip), %rcx
+	callq	printf
+	leaq	"??_C@_02DPKJAMEF@?$CFd?$AA@"(%rip), %rcx
+	leaq	64(%rsp), %rdx
+	callq	scanf
+	leaq	96(%rsp), %rdx
+	movl	64(%rsp), %ecx
+	callq	del
+	jmp	.LBB0_21
+.LBB0_19:                               #   in Loop: Header=BB0_5 Depth=1
+	leaq	96(%rsp), %rcx
+	callq	displayTable
+	jmp	.LBB0_21
+.LBB0_20:
+	xorl	%eax, %eax
+	.seh_startepilogue
+	addq	$152, %rsp
+	.seh_endepilogue
+	retq
+.LBB0_21:                               #   in Loop: Header=BB0_5 Depth=1
+	jmp	.LBB0_5
+	.seh_endproc
+                                        # -- End function
+	.def	printf;
+	.scl	2;
+	.type	32;
+	.endef
+	.section	.text,"xr",discard,printf
+	.globl	printf                          # -- Begin function printf
+	.p2align	4
+printf:                                 # @printf
+.seh_proc printf
+# %bb.0:
+	subq	$72, %rsp
+	.seh_stackalloc 72
+	.seh_endprologue
+	movq	%r9, 104(%rsp)
+	movq	%r8, 96(%rsp)
+	movq	%rdx, 88(%rsp)
+	movq	%rcx, 64(%rsp)
+	leaq	88(%rsp), %rax
+	movq	%rax, 48(%rsp)
+	movq	48(%rsp), %rax
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	64(%rsp), %rax
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movl	$1, %ecx
+	callq	__acrt_iob_func
+	movq	32(%rsp), %rdx                  # 8-byte Reload
+	movq	40(%rsp), %r9                   # 8-byte Reload
+	movq	%rax, %rcx
+	xorl	%eax, %eax
+	movl	%eax, %r8d
+	callq	_vfprintf_l
+	movl	%eax, 60(%rsp)
+	movl	60(%rsp), %eax
+	.seh_startepilogue
+	addq	$72, %rsp
+	.seh_endepilogue
+	retq
+	.seh_endproc
+                                        # -- End function
+	.def	scanf;
+	.scl	2;
+	.type	32;
+	.endef
+	.section	.text,"xr",discard,scanf
+	.globl	scanf                           # -- Begin function scanf
+	.p2align	4
+scanf:                                  # @scanf
+.seh_proc scanf
+# %bb.0:
+	subq	$88, %rsp
+	.seh_stackalloc 88
+	.seh_endprologue
+	movq	%r9, 120(%rsp)
+	movq	%r8, 112(%rsp)
+	movq	%rdx, 104(%rsp)
+	movq	%rcx, 80(%rsp)
+	leaq	104(%rsp), %rax
+	movq	%rax, 64(%rsp)
+	movq	64(%rsp), %rax
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	80(%rsp), %rax
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	xorl	%ecx, %ecx
+	movl	%ecx, 60(%rsp)                  # 4-byte Spill
+	callq	__acrt_iob_func
+	movq	40(%rsp), %rdx                  # 8-byte Reload
+	movq	48(%rsp), %r9                   # 8-byte Reload
+	movq	%rax, %rcx
+	movl	60(%rsp), %eax                  # 4-byte Reload
+	movl	%eax, %r8d
+	callq	_vfscanf_l
+	movl	%eax, 76(%rsp)
+	movl	76(%rsp), %eax
+	.seh_startepilogue
+	addq	$88, %rsp
+	.seh_endepilogue
+	retq
+	.seh_endproc
+                                        # -- End function
+	.def	insert;
+	.scl	2;
+	.type	32;
+	.endef
+	.text
+	.globl	insert                          # -- Begin function insert
+	.p2align	4
+insert:                                 # @insert
+.seh_proc insert
+# %bb.0:
+	subq	$72, %rsp
+	.seh_stackalloc 72
+	.seh_endprologue
+	movq	%rcx, 40(%rsp)                  # 8-byte Spill
+	movq	%rdx, 64(%rsp)
+	movl	(%rcx), %eax
+	movl	%eax, 56(%rsp)
+	movq	64(%rsp), %rdx
+	movl	56(%rsp), %ecx
+	callq	search
+	cmpl	$-1, %eax
+	je	.LBB3_2
+# %bb.1:
+	leaq	"??_C@_0P@HOHHODCM@Duplicate?5key?6?$AA@"(%rip), %rcx
+	callq	printf
+	jmp	.LBB3_3
+.LBB3_2:
+	movl	56(%rsp), %ecx
+	callq	hash
+	movl	%eax, 60(%rsp)
+	movl	$32, %ecx
+	callq	malloc
+	movq	40(%rsp), %rcx                  # 8-byte Reload
+	movq	%rax, 48(%rsp)
+	movq	48(%rsp), %rax
+	movq	(%rcx), %rdx
+	movq	%rdx, (%rax)
+	movq	8(%rcx), %rdx
+	movq	%rdx, 8(%rax)
+	movq	16(%rcx), %rcx
+	movq	%rcx, 16(%rax)
+	movq	64(%rsp), %rax
+	movslq	60(%rsp), %rcx
+	movq	(%rax,%rcx,8), %rcx
+	movq	48(%rsp), %rax
+	movq	%rcx, 24(%rax)
+	movq	48(%rsp), %rdx
+	movq	64(%rsp), %rax
+	movslq	60(%rsp), %rcx
+	movq	%rdx, (%rax,%rcx,8)
+.LBB3_3:
+	.seh_startepilogue
+	addq	$72, %rsp
+	.seh_endepilogue
+	retq
+	.seh_endproc
+                                        # -- End function
+	.def	search;
+	.scl	2;
+	.type	32;
+	.endef
+	.globl	search                          # -- Begin function search
+	.p2align	4
+search:                                 # @search
+.seh_proc search
+# %bb.0:
+	subq	$72, %rsp
+	.seh_stackalloc 72
+	.seh_endprologue
+	movq	%rdx, 56(%rsp)
+	movl	%ecx, 52(%rsp)
+	movl	52(%rsp), %ecx
+	callq	hash
+	movl	%eax, 48(%rsp)
+	movq	56(%rsp), %rax
+	movslq	48(%rsp), %rcx
+	movq	(%rax,%rcx,8), %rax
+	movq	%rax, 40(%rsp)
+.LBB4_1:                                # =>This Inner Loop Header: Depth=1
+	cmpq	$0, 40(%rsp)
+	je	.LBB4_5
+# %bb.2:                                #   in Loop: Header=BB4_1 Depth=1
+	movq	40(%rsp), %rax
+	movl	(%rax), %eax
+	cmpl	52(%rsp), %eax
+	jne	.LBB4_4
+# %bb.3:
+	movq	40(%rsp), %r8
+	addq	$4, %r8
+	movq	40(%rsp), %rax
+	movl	(%rax), %edx
+	leaq	"??_C@_07OBBHCAAI@?$CFd?5?$CFs?5?6?$AA@"(%rip), %rcx
+	callq	printf
+	movl	48(%rsp), %eax
+	movl	%eax, 68(%rsp)
+	jmp	.LBB4_6
+.LBB4_4:                                #   in Loop: Header=BB4_1 Depth=1
+	movq	40(%rsp), %rax
+	movq	24(%rax), %rax
+	movq	%rax, 40(%rsp)
+	jmp	.LBB4_1
+.LBB4_5:
+	movl	$-1, 68(%rsp)
+.LBB4_6:
+	movl	68(%rsp), %eax
+	.seh_startepilogue
+	addq	$72, %rsp
+	.seh_endepilogue
+	retq
+	.seh_endproc
+                                        # -- End function
+	.def	del;
+	.scl	2;
+	.type	32;
+	.endef
+	.globl	del                             # -- Begin function del
+	.p2align	4
+del:                                    # @del
+.seh_proc del
+# %bb.0:
+	subq	$72, %rsp
+	.seh_stackalloc 72
+	.seh_endprologue
+	movq	%rdx, 64(%rsp)
+	movl	%ecx, 60(%rsp)
+	movl	60(%rsp), %ecx
+	callq	hash
+	movl	%eax, 56(%rsp)
+	movq	64(%rsp), %rax
+	movslq	56(%rsp), %rcx
+	cmpq	$0, (%rax,%rcx,8)
+	jne	.LBB5_2
+# %bb.1:
+	movl	60(%rsp), %edx
+	leaq	"??_C@_0BC@HFNIMEAH@Key?5?$CFd?5not?5found?6?$AA@"(%rip), %rcx
+	callq	printf
+	jmp	.LBB5_10
+.LBB5_2:
+	movq	64(%rsp), %rax
+	movslq	56(%rsp), %rcx
+	movq	(%rax,%rcx,8), %rax
+	movl	(%rax), %eax
+	cmpl	60(%rsp), %eax
+	jne	.LBB5_4
+# %bb.3:
+	movq	64(%rsp), %rax
+	movslq	56(%rsp), %rcx
+	movq	(%rax,%rcx,8), %rax
+	movq	%rax, 48(%rsp)
+	movq	64(%rsp), %rax
+	movslq	56(%rsp), %rcx
+	movq	(%rax,%rcx,8), %rax
+	movq	24(%rax), %rdx
+	movq	64(%rsp), %rax
+	movslq	56(%rsp), %rcx
+	movq	%rdx, (%rax,%rcx,8)
+	movq	48(%rsp), %rcx
+	callq	free
+	jmp	.LBB5_10
+.LBB5_4:
+	movq	64(%rsp), %rax
+	movslq	56(%rsp), %rcx
+	movq	(%rax,%rcx,8), %rax
+	movq	%rax, 40(%rsp)
+.LBB5_5:                                # =>This Inner Loop Header: Depth=1
+	movq	40(%rsp), %rax
+	cmpq	$0, 24(%rax)
+	je	.LBB5_9
+# %bb.6:                                #   in Loop: Header=BB5_5 Depth=1
+	movq	40(%rsp), %rax
+	movq	24(%rax), %rax
+	movl	(%rax), %eax
+	cmpl	60(%rsp), %eax
+	jne	.LBB5_8
+# %bb.7:
+	movq	40(%rsp), %rax
+	movq	24(%rax), %rax
+	movq	%rax, 48(%rsp)
+	movq	48(%rsp), %rax
+	movq	24(%rax), %rcx
+	movq	40(%rsp), %rax
+	movq	%rcx, 24(%rax)
+	movq	48(%rsp), %rcx
+	callq	free
+	jmp	.LBB5_10
+.LBB5_8:                                #   in Loop: Header=BB5_5 Depth=1
+	movq	40(%rsp), %rax
+	movq	24(%rax), %rax
+	movq	%rax, 40(%rsp)
+	jmp	.LBB5_5
+.LBB5_9:
+	movl	60(%rsp), %edx
+	leaq	"??_C@_0BC@HFNIMEAH@Key?5?$CFd?5not?5found?6?$AA@"(%rip), %rcx
+	callq	printf
+.LBB5_10:
+	nop
+	.seh_startepilogue
+	addq	$72, %rsp
+	.seh_endepilogue
+	retq
+	.seh_endproc
+                                        # -- End function
+	.def	displayTable;
+	.scl	2;
+	.type	32;
+	.endef
+	.globl	displayTable                    # -- Begin function displayTable
+	.p2align	4
+displayTable:                           # @displayTable
+.seh_proc displayTable
+# %bb.0:
+	subq	$56, %rsp
+	.seh_stackalloc 56
+	.seh_endprologue
+	movq	%rcx, 48(%rsp)
+	movl	$0, 44(%rsp)
+.LBB6_1:                                # =>This Loop Header: Depth=1
+                                        #     Child Loop BB6_5 Depth 2
+	cmpl	$7, 44(%rsp)
+	jge	.LBB6_10
+# %bb.2:                                #   in Loop: Header=BB6_1 Depth=1
+	movl	44(%rsp), %edx
+	leaq	"??_C@_07IFLCHBCG@?6?$FL?$CFd?$FN?5?5?$AA@"(%rip), %rcx
+	callq	printf
+	movq	48(%rsp), %rax
+	movslq	44(%rsp), %rcx
+	cmpq	$0, (%rax,%rcx,8)
+	jne	.LBB6_4
+# %bb.3:                                #   in Loop: Header=BB6_1 Depth=1
+	jmp	.LBB6_8
+.LBB6_4:                                #   in Loop: Header=BB6_1 Depth=1
+	movq	48(%rsp), %rax
+	movslq	44(%rsp), %rcx
+	movq	(%rax,%rcx,8), %rax
+	movq	%rax, 32(%rsp)
+.LBB6_5:                                #   Parent Loop BB6_1 Depth=1
+                                        # =>  This Inner Loop Header: Depth=2
+	cmpq	$0, 32(%rsp)
+	je	.LBB6_7
+# %bb.6:                                #   in Loop: Header=BB6_5 Depth=2
+	movq	32(%rsp), %r8
+	addq	$4, %r8
+	movq	32(%rsp), %rax
+	movl	(%rax), %edx
+	leaq	"??_C@_06LNCLGGLO@?$CFd?5?$CFs?7?$AA@"(%rip), %rcx
+	callq	printf
+	movq	32(%rsp), %rax
+	movq	24(%rax), %rax
+	movq	%rax, 32(%rsp)
+	jmp	.LBB6_5
+.LBB6_7:                                #   in Loop: Header=BB6_1 Depth=1
+	jmp	.LBB6_8
+.LBB6_8:                                #   in Loop: Header=BB6_1 Depth=1
+	jmp	.LBB6_9
+.LBB6_9:                                #   in Loop: Header=BB6_1 Depth=1
+	movl	44(%rsp), %eax
+	addl	$1, %eax
+	movl	%eax, 44(%rsp)
+	jmp	.LBB6_1
+.LBB6_10:
+	leaq	"??_C@_01EEMJAFIK@?6?$AA@"(%rip), %rcx
+	callq	printf
+	nop
+	.seh_startepilogue
+	addq	$56, %rsp
+	.seh_endepilogue
+	retq
+	.seh_endproc
+                                        # -- End function
+	.def	hash;
+	.scl	2;
+	.type	32;
+	.endef
+	.globl	hash                            # -- Begin function hash
+	.p2align	4
+hash:                                   # @hash
+.seh_proc hash
+# %bb.0:
+	pushq	%rax
+	.seh_stackalloc 8
+	.seh_endprologue
+	movl	%ecx, 4(%rsp)
+	movl	4(%rsp), %eax
+	movl	$7, %ecx
+	cltd
+	idivl	%ecx
+	movl	%edx, %eax
+	.seh_startepilogue
+	popq	%rcx
+	.seh_endepilogue
+	retq
+	.seh_endproc
+                                        # -- End function
+	.def	__local_stdio_printf_options;
+	.scl	2;
+	.type	32;
+	.endef
+	.section	.text,"xr",discard,__local_stdio_printf_options
+	.globl	__local_stdio_printf_options    # -- Begin function __local_stdio_printf_options
+	.p2align	4
+__local_stdio_printf_options:           # @__local_stdio_printf_options
+# %bb.0:
+	leaq	__unnamed_1(%rip), %rax
+	retq
+                                        # -- End function
+	.def	_vfprintf_l;
+	.scl	2;
+	.type	32;
+	.endef
+	.section	.text,"xr",discard,_vfprintf_l
+	.globl	_vfprintf_l                     # -- Begin function _vfprintf_l
+	.p2align	4
+_vfprintf_l:                            # @_vfprintf_l
+.seh_proc _vfprintf_l
+# %bb.0:
+	subq	$104, %rsp
+	.seh_stackalloc 104
+	.seh_endprologue
+	movq	%r9, 96(%rsp)
+	movq	%r8, 88(%rsp)
+	movq	%rdx, 80(%rsp)
+	movq	%rcx, 72(%rsp)
+	movq	96(%rsp), %rax
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	movq	88(%rsp), %rax
+	movq	%rax, 56(%rsp)                  # 8-byte Spill
+	movq	80(%rsp), %rax
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	72(%rsp), %rax
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	callq	__local_stdio_printf_options
+	movq	40(%rsp), %rdx                  # 8-byte Reload
+	movq	48(%rsp), %r8                   # 8-byte Reload
+	movq	56(%rsp), %r9                   # 8-byte Reload
+	movq	%rax, %rcx
+	movq	64(%rsp), %rax                  # 8-byte Reload
+	movq	(%rcx), %rcx
+	movq	%rax, 32(%rsp)
+	callq	__stdio_common_vfprintf
+	nop
+	.seh_startepilogue
+	addq	$104, %rsp
+	.seh_endepilogue
+	retq
+	.seh_endproc
+                                        # -- End function
+	.def	_vfscanf_l;
+	.scl	2;
+	.type	32;
+	.endef
+	.section	.text,"xr",discard,_vfscanf_l
+	.globl	_vfscanf_l                      # -- Begin function _vfscanf_l
+	.p2align	4
+_vfscanf_l:                             # @_vfscanf_l
+.seh_proc _vfscanf_l
+# %bb.0:
+	subq	$104, %rsp
+	.seh_stackalloc 104
+	.seh_endprologue
+	movq	%r9, 96(%rsp)
+	movq	%r8, 88(%rsp)
+	movq	%rdx, 80(%rsp)
+	movq	%rcx, 72(%rsp)
+	movq	96(%rsp), %rax
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	movq	88(%rsp), %rax
+	movq	%rax, 56(%rsp)                  # 8-byte Spill
+	movq	80(%rsp), %rax
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	72(%rsp), %rax
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	callq	__local_stdio_scanf_options
+	movq	40(%rsp), %rdx                  # 8-byte Reload
+	movq	48(%rsp), %r8                   # 8-byte Reload
+	movq	56(%rsp), %r9                   # 8-byte Reload
+	movq	%rax, %rcx
+	movq	64(%rsp), %rax                  # 8-byte Reload
+	movq	(%rcx), %rcx
+	movq	%rax, 32(%rsp)
+	callq	__stdio_common_vfscanf
+	nop
+	.seh_startepilogue
+	addq	$104, %rsp
+	.seh_endepilogue
+	retq
+	.seh_endproc
+                                        # -- End function
+	.def	__local_stdio_scanf_options;
+	.scl	2;
+	.type	32;
+	.endef
+	.section	.text,"xr",discard,__local_stdio_scanf_options
+	.globl	__local_stdio_scanf_options     # -- Begin function __local_stdio_scanf_options
+	.p2align	4
+__local_stdio_scanf_options:            # @__local_stdio_scanf_options
+# %bb.0:
+	leaq	__unnamed_2(%rip), %rax
+	retq
+                                        # -- End function
+	.section	.rdata,"dr",discard,"??_C@_0BD@KIIGAACD@1?4Insert?5a?5record?6?$AA@"
+	.globl	"??_C@_0BD@KIIGAACD@1?4Insert?5a?5record?6?$AA@" # @"??_C@_0BD@KIIGAACD@1?4Insert?5a?5record?6?$AA@"
+"??_C@_0BD@KIIGAACD@1?4Insert?5a?5record?6?$AA@":
+	.asciz	"1.Insert a record\n"
+
+	.section	.rdata,"dr",discard,"??_C@_0BD@PLGOIMED@2?4Search?5a?5record?6?$AA@"
+	.globl	"??_C@_0BD@PLGOIMED@2?4Search?5a?5record?6?$AA@" # @"??_C@_0BD@PLGOIMED@2?4Search?5a?5record?6?$AA@"
+"??_C@_0BD@PLGOIMED@2?4Search?5a?5record?6?$AA@":
+	.asciz	"2.Search a record\n"
+
+	.section	.rdata,"dr",discard,"??_C@_0BD@LDOFKMOB@3?4Delete?5a?5record?6?$AA@"
+	.globl	"??_C@_0BD@LDOFKMOB@3?4Delete?5a?5record?6?$AA@" # @"??_C@_0BD@LDOFKMOB@3?4Delete?5a?5record?6?$AA@"
+"??_C@_0BD@LDOFKMOB@3?4Delete?5a?5record?6?$AA@":
+	.asciz	"3.Delete a record\n"
+
+	.section	.rdata,"dr",discard,"??_C@_0BB@DGMMCJGM@4?4Display?5table?6?$AA@"
+	.globl	"??_C@_0BB@DGMMCJGM@4?4Display?5table?6?$AA@" # @"??_C@_0BB@DGMMCJGM@4?4Display?5table?6?$AA@"
+"??_C@_0BB@DGMMCJGM@4?4Display?5table?6?$AA@":
+	.asciz	"4.Display table\n"
+
+	.section	.rdata,"dr",discard,"??_C@_07LBHMJPBA@5?4Exit?6?$AA@"
+	.globl	"??_C@_07LBHMJPBA@5?4Exit?6?$AA@" # @"??_C@_07LBHMJPBA@5?4Exit?6?$AA@"
+"??_C@_07LBHMJPBA@5?4Exit?6?$AA@":
+	.asciz	"5.Exit\n"
+
+	.section	.rdata,"dr",discard,"??_C@_0BF@IOMCILLK@Enter?5your?5choice?5?3?5?$AA@"
+	.globl	"??_C@_0BF@IOMCILLK@Enter?5your?5choice?5?3?5?$AA@" # @"??_C@_0BF@IOMCILLK@Enter?5your?5choice?5?3?5?$AA@"
+"??_C@_0BF@IOMCILLK@Enter?5your?5choice?5?3?5?$AA@":
+	.asciz	"Enter your choice : "
+
+	.section	.rdata,"dr",discard,"??_C@_02DPKJAMEF@?$CFd?$AA@"
+	.globl	"??_C@_02DPKJAMEF@?$CFd?$AA@"   # @"??_C@_02DPKJAMEF@?$CFd?$AA@"
+"??_C@_02DPKJAMEF@?$CFd?$AA@":
+	.asciz	"%d"
+
+	.section	.rdata,"dr",discard,"??_C@_0BE@CAIOOIHL@Enter?5studentId?5?5?3?5?$AA@"
+	.globl	"??_C@_0BE@CAIOOIHL@Enter?5studentId?5?5?3?5?$AA@" # @"??_C@_0BE@CAIOOIHL@Enter?5studentId?5?5?3?5?$AA@"
+"??_C@_0BE@CAIOOIHL@Enter?5studentId?5?5?3?5?$AA@":
+	.asciz	"Enter studentId  : "
+
+	.section	.rdata,"dr",discard,"??_C@_0BG@FEJLLKEP@Enter?5student?5name?5?3?5?$AA@"
+	.globl	"??_C@_0BG@FEJLLKEP@Enter?5student?5name?5?3?5?$AA@" # @"??_C@_0BG@FEJLLKEP@Enter?5student?5name?5?3?5?$AA@"
+"??_C@_0BG@FEJLLKEP@Enter?5student?5name?5?3?5?$AA@":
+	.asciz	"Enter student name : "
+
+	.section	.rdata,"dr",discard,"??_C@_02DKCKIIND@?$CFs?$AA@"
+	.globl	"??_C@_02DKCKIIND@?$CFs?$AA@"   # @"??_C@_02DKCKIIND@?$CFs?$AA@"
+"??_C@_02DKCKIIND@?$CFs?$AA@":
+	.asciz	"%s"
+
+	.section	.rdata,"dr",discard,"??_C@_0BO@KNOIDMOG@Enter?5a?5key?5to?5be?5searched?5?3?5?$AA@"
+	.globl	"??_C@_0BO@KNOIDMOG@Enter?5a?5key?5to?5be?5searched?5?3?5?$AA@" # @"??_C@_0BO@KNOIDMOG@Enter?5a?5key?5to?5be?5searched?5?3?5?$AA@"
+"??_C@_0BO@KNOIDMOG@Enter?5a?5key?5to?5be?5searched?5?3?5?$AA@":
+	.asciz	"Enter a key to be searched : "
+
+	.section	.rdata,"dr",discard,"??_C@_0P@CJEENPKO@Key?5not?5found?6?$AA@"
+	.globl	"??_C@_0P@CJEENPKO@Key?5not?5found?6?$AA@" # @"??_C@_0P@CJEENPKO@Key?5not?5found?6?$AA@"
+"??_C@_0P@CJEENPKO@Key?5not?5found?6?$AA@":
+	.asciz	"Key not found\n"
+
+	.section	.rdata,"dr",discard,"??_C@_0BH@NEOMOCBB@Key?5found?5in?5chain?5?$CFd?6?$AA@"
+	.globl	"??_C@_0BH@NEOMOCBB@Key?5found?5in?5chain?5?$CFd?6?$AA@" # @"??_C@_0BH@NEOMOCBB@Key?5found?5in?5chain?5?$CFd?6?$AA@"
+"??_C@_0BH@NEOMOCBB@Key?5found?5in?5chain?5?$CFd?6?$AA@":
+	.asciz	"Key found in chain %d\n"
+
+	.section	.rdata,"dr",discard,"??_C@_0BL@NDCPOOFM@Enter?5a?5key?5to?5be?5deleted?6?$AA@"
+	.globl	"??_C@_0BL@NDCPOOFM@Enter?5a?5key?5to?5be?5deleted?6?$AA@" # @"??_C@_0BL@NDCPOOFM@Enter?5a?5key?5to?5be?5deleted?6?$AA@"
+"??_C@_0BL@NDCPOOFM@Enter?5a?5key?5to?5be?5deleted?6?$AA@":
+	.asciz	"Enter a key to be deleted\n"
+
+	.section	.rdata,"dr",discard,"??_C@_0P@HOHHODCM@Duplicate?5key?6?$AA@"
+	.globl	"??_C@_0P@HOHHODCM@Duplicate?5key?6?$AA@" # @"??_C@_0P@HOHHODCM@Duplicate?5key?6?$AA@"
+"??_C@_0P@HOHHODCM@Duplicate?5key?6?$AA@":
+	.asciz	"Duplicate key\n"
+
+	.section	.rdata,"dr",discard,"??_C@_07OBBHCAAI@?$CFd?5?$CFs?5?6?$AA@"
+	.globl	"??_C@_07OBBHCAAI@?$CFd?5?$CFs?5?6?$AA@" # @"??_C@_07OBBHCAAI@?$CFd?5?$CFs?5?6?$AA@"
+"??_C@_07OBBHCAAI@?$CFd?5?$CFs?5?6?$AA@":
+	.asciz	"%d %s \n"
+
+	.section	.rdata,"dr",discard,"??_C@_07IFLCHBCG@?6?$FL?$CFd?$FN?5?5?$AA@"
+	.globl	"??_C@_07IFLCHBCG@?6?$FL?$CFd?$FN?5?5?$AA@" # @"??_C@_07IFLCHBCG@?6?$FL?$CFd?$FN?5?5?$AA@"
+"??_C@_07IFLCHBCG@?6?$FL?$CFd?$FN?5?5?$AA@":
+	.asciz	"\n[%d]  "
+
+	.section	.rdata,"dr",discard,"??_C@_06LNCLGGLO@?$CFd?5?$CFs?7?$AA@"
+	.globl	"??_C@_06LNCLGGLO@?$CFd?5?$CFs?7?$AA@" # @"??_C@_06LNCLGGLO@?$CFd?5?$CFs?7?$AA@"
+"??_C@_06LNCLGGLO@?$CFd?5?$CFs?7?$AA@":
+	.asciz	"%d %s\t"
+
+	.section	.rdata,"dr",discard,"??_C@_01EEMJAFIK@?6?$AA@"
+	.globl	"??_C@_01EEMJAFIK@?6?$AA@"      # @"??_C@_01EEMJAFIK@?6?$AA@"
+"??_C@_01EEMJAFIK@?6?$AA@":
+	.asciz	"\n"
+
+	.section	.rdata,"dr",discard,"??_C@_0BC@HFNIMEAH@Key?5?$CFd?5not?5found?6?$AA@"
+	.globl	"??_C@_0BC@HFNIMEAH@Key?5?$CFd?5not?5found?6?$AA@" # @"??_C@_0BC@HFNIMEAH@Key?5?$CFd?5not?5found?6?$AA@"
+"??_C@_0BC@HFNIMEAH@Key?5?$CFd?5not?5found?6?$AA@":
+	.asciz	"Key %d not found\n"
+
+	.lcomm	__unnamed_1,8,8                 # @0
+	.lcomm	__unnamed_2,8,8                 # @1

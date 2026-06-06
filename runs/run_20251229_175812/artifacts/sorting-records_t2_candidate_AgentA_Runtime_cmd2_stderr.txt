@@ -1,0 +1,21 @@
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: E:\\llvm\\bin\\opt.exe -S -passes=module(hotcoldsplit),function(reg2mem),module(called-value-propagation,globaldce),function(adce,sccp),module(lowertypetests,simplify-type-tests),function(kcfi,jump-table-to-switch,partially-inline-libcalls,separate-const-offset-from-gep<lower-gep>,lower-matrix-intrinsics,scalarize-masked-mem-intrin,lower-guard-intrinsic),module(deadargelim),function(loop-sink,slsr,sink,win-eh-prepare),module(mergefunc),function(unify-loop-exits,transform-warning,fix-irreducible),verify C:\\Users\\ROG\\AppData\\Local\\Temp\\macco_py5muu43\\input.ll -o C:\\Users\\ROG\\AppData\\Local\\Temp\\macco_py5muu43\\opt.ll
+1.	Running pass "function(unify-loop-exits,transform-warning,fix-irreducible)" on module "C:\Users\ROG\AppData\Local\Temp\macco_py5muu43\input.ll"
+2.	Running pass "unify-loop-exits" on function "main"
+Exception Code: 0xC0000005
+ #0 0x00007ff68972878d (E:\llvm\bin\opt.exe+0x1d8878d)
+ #1 0x00007ff68926829c (E:\llvm\bin\opt.exe+0x18c829c)
+ #2 0x00007ff689267eb3 (E:\llvm\bin\opt.exe+0x18c7eb3)
+ #3 0x00007ff68947a0f1 (E:\llvm\bin\opt.exe+0x1ada0f1)
+ #4 0x00007ff688c30b03 (E:\llvm\bin\opt.exe+0x1290b03)
+ #5 0x00007ff688c30791 (E:\llvm\bin\opt.exe+0x1290791)
+ #6 0x00007ff688fc3803 (E:\llvm\bin\opt.exe+0x1623803)
+ #7 0x00007ff687dc0891 (E:\llvm\bin\opt.exe+0x420891)
+ #8 0x00007ff687dd6ecc (E:\llvm\bin\opt.exe+0x436ecc)
+ #9 0x00007ff68811e5fb (E:\llvm\bin\opt.exe+0x77e5fb)
+#10 0x00007ff6890d57bb (E:\llvm\bin\opt.exe+0x17357bb)
+#11 0x00007ff687f49b54 (E:\llvm\bin\opt.exe+0x5a9b54)
+#12 0x00007ff68903f820 (E:\llvm\bin\opt.exe+0x169f820)
+#13 0x00007ffc8111e8d7 (C:\WINDOWS\System32\KERNEL32.DLL+0x2e8d7)
+#14 0x00007ffc81eec53c (C:\WINDOWS\SYSTEM32\ntdll.dll+0x8c53c)

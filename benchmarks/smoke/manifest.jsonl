@@ -1,0 +1,1 @@
+{"name": "hello", "suite": "smoke", "source": "hello.c", "expected_stdout": "42\n"}

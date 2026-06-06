@@ -1,0 +1,14 @@
+sprintf
+vsprintf
+_snprintf
+_vsnprintf
+main
+printf
+scanf
+_vsprintf_l
+_vsnprintf_l
+__local_stdio_printf_options
+_vfprintf_l
+_vfscanf_l
+__local_stdio_scanf_options
+asan.module_ctor
